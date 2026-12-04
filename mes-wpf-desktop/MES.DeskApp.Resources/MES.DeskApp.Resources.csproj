@@ -12,10 +12,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Styles\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <Resource Include="Fonts\DingTalk JinBuTi.ttf" />
     <Resource Include="Images\login-bg.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

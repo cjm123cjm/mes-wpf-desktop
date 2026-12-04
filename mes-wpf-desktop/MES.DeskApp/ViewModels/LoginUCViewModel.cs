@@ -17,12 +17,26 @@ namespace MES.DeskApp.ViewModels
         public void OnDialogOpened(IDialogParameters parameters)
         {
         }
-        private string title = "登录界面";
+        private string title = "登录";
 
         public string Title
         {
             get => title;
             set => SetProperty(ref title, value);
+        }
+        private string userName;
+
+        public string UserName
+        {
+            get => userName;
+            set => SetProperty(ref userName, value);
+        }
+        private string passWord;
+
+        public string PassWord
+        {
+            get => passWord;
+            set => SetProperty(ref passWord, value);
         }
 
     }

@@ -6,57 +6,126 @@
              xmlns:local="clr-namespace:MES.DeskApp.Views"
              xmlns:prism="http://prismlibrary.com/"
              prism:ViewModelLocator.AutoWireViewModel="True"
+             xmlns:password="clr-namespace:MES.DeskApp.Utils;assembly=MES.DeskApp.Utils"
              mc:Ignorable="d"
              Width="700"
              Height="400">
     <Grid>
+        <Grid.Resources>
+            <PathGeometry x:Key="path">
+                <PathGeometry.Figures>
+                    <PathFigure IsClosed="True"
+                                StartPoint="350,120">
+                        <ArcSegment Point="350,280"
+                                    Size="20,20"
+                                    SweepDirection="Clockwise"
+                                    IsLargeArc="True" />
+                        <ArcSegment Point="350,120"
+                                    Size="20,20"
+                                    SweepDirection="Clockwise"
+                                    IsLargeArc="True" />
+                    </PathFigure>
+                </PathGeometry.Figures>
+            </PathGeometry>
+        </Grid.Resources>
+        
         <Grid.Background>
             <ImageBrush ImageSource="/MES.DeskApp.Resources;component/Images/login-bg.png" />
         </Grid.Background>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition />
-            <ColumnDefinition />
-        </Grid.ColumnDefinitions>
+        <Grid.Effect>
+            <BlurEffect Radius="0" />
+        </Grid.Effect>
 
-        <Grid.RowDefinitions>
-            <RowDefinition Height="80" />
-            <RowDefinition />
-        </Grid.RowDefinitions>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
 
-        <TextBlock Text="欢迎使用-智能制造MES系统"
-                   FontFamily="{StaticResource DefaultFont}"
-                   FontWeight="Bold"
-                   FontSize="16"
-                   Grid.Column="1"
-                   VerticalAlignment="Bottom"
-                   HorizontalAlignment="Center"
-                   Foreground="#3a7df8" />
-
-        <Button Content="✕"
-                Cursor="Hand"
-                Width="40"
-                Height="32"
-                Grid.Column="1"
-                VerticalAlignment="Top"
-                HorizontalAlignment="Right"
-                BorderThickness="0"
-                Background="#fafbff" />
-
-        <Grid Grid.Row="1"
-              Grid.Column="1">
             <Grid.RowDefinitions>
-                <RowDefinition />
-                <RowDefinition />
-                <RowDefinition />
-                <RowDefinition />
-                <RowDefinition />
+                <RowDefinition Height="80" />
                 <RowDefinition />
             </Grid.RowDefinitions>
 
-            <TextBlock Text="用户名"
+            <TextBlock Text="欢迎使用-智能制造MES系统"
                        FontFamily="{StaticResource DefaultFont}"
-                       Foreground="#4162a0"/>
-            <TextBox Grid.Row="1" />
+                       FontWeight="Bold"
+                       FontSize="16"
+                       Grid.Column="1"
+                       VerticalAlignment="Bottom"
+                       HorizontalAlignment="Center"
+                       Foreground="#3a7df8" />
+
+            <Button Content="✕"
+                    Cursor="Hand"
+                    Width="40"
+                    Height="32"
+                    Grid.Column="1"
+                    VerticalAlignment="Top"
+                    HorizontalAlignment="Right"
+                    BorderThickness="0"
+                    Background="#fafbff" />
+            <StackPanel Grid.Row="1"
+                        Grid.Column="1">
+                <TextBlock Text="用户名"
+                           FontFamily="{StaticResource DefaultFont}"
+                           Foreground="#4162a0"
+                           Margin="10 10 10 0" />
+                <TextBox Margin="10 10 10 0"
+                         Style="{StaticResource DefaultTextBox}"
+                         Height="30"
+                         VerticalAlignment="Center"
+                         Text="{Binding UserName}" />
+
+                <TextBlock Text="密码"
+                           FontFamily="{StaticResource DefaultFont}"
+                           Foreground="#4162a0"
+                           Margin="10 10 10 0" />
+                <PasswordBox Margin="10 10 10 0"
+                             Style="{StaticResource DefaultPasswordBox}"
+                             Height="30"
+                             VerticalAlignment="Center"
+                             password:PasswordUtil.Password="{Binding PassWord,Mode=TwoWay}" />
+
+                <Button Style="{StaticResource DefaultButtonStyle}"
+                        Margin="10 20 10 10"
+                        Height="30"
+                        Content="登录"
+                        Foreground="White" />
+
+                <TextBlock Text="错误提示"
+                           Margin="10 0 10 0"
+                           TextWrapping="Wrap"
+                           HorizontalAlignment="Center"
+                           Style="{StaticResource ErrorTextBox}" />
+            </StackPanel>
         </Grid>
+
+        <Path StrokeThickness="1"
+              Stroke="Black"
+              Data="{StaticResource path}"/>
+
+        <Path Fill="Black">
+            <Path.Data>
+                <EllipseGeometry x:Name="ellipse"
+                                 Center="350,200"
+                                 RadiusX="8"
+                                 RadiusY="8" />
+            </Path.Data>
+            <Path.Triggers>
+                <EventTrigger RoutedEvent="Control.Loaded">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <PointAnimationUsingPath Duration="0:0:0.5"
+                                                     RepeatBehavior="Forever"
+                                                     Storyboard.TargetName="ellipse"
+                                                     Storyboard.TargetProperty="Center"
+                                                     PathGeometry="{StaticResource path}">
+                            </PointAnimationUsingPath>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Path.Triggers>
+        </Path>
     </Grid>
 </UserControl>

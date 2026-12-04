@@ -6,7 +6,8 @@
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-
+                <ResourceDictionary Source="/MES.DeskApp.Resources;Component/Styles/ButtonStyle.xaml" />
+                <ResourceDictionary Source="/MES.DeskApp.Resources;Component/Styles/TextBoxStyle.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
             <FontFamily x:Key="DefaultFont">/MES.DeskApp.Resources;Component/Fonts/#钉钉进步体</FontFamily>
