@@ -1,0 +1,62 @@
+﻿<UserControl x:Class="MES.DeskApp.Views.LoginUC"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:MES.DeskApp.Views"
+             xmlns:prism="http://prismlibrary.com/"
+             prism:ViewModelLocator.AutoWireViewModel="True"
+             mc:Ignorable="d"
+             Width="700"
+             Height="400">
+    <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="/MES.DeskApp.Resources;component/Images/login-bg.png" />
+        </Grid.Background>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="欢迎使用-智能制造MES系统"
+                   FontFamily="{StaticResource DefaultFont}"
+                   FontWeight="Bold"
+                   FontSize="16"
+                   Grid.Column="1"
+                   VerticalAlignment="Bottom"
+                   HorizontalAlignment="Center"
+                   Foreground="#3a7df8" />
+
+        <Button Content="✕"
+                Cursor="Hand"
+                Width="40"
+                Height="32"
+                Grid.Column="1"
+                VerticalAlignment="Top"
+                HorizontalAlignment="Right"
+                BorderThickness="0"
+                Background="#fafbff" />
+
+        <Grid Grid.Row="1"
+              Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="用户名"
+                       FontFamily="{StaticResource DefaultFont}"
+                       Foreground="#4162a0"/>
+            <TextBox Grid.Row="1" />
+        </Grid>
+    </Grid>
+</UserControl>
