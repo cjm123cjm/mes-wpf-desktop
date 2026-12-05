@@ -24,5 +24,10 @@ namespace MES.DeskApp.Views
         {
             InitializeComponent();
         }
+
+        private void Close_Click(object sender, RoutedEventArgs e)
+        {
+            Environment.Exit(0);
+        }
     }
 }

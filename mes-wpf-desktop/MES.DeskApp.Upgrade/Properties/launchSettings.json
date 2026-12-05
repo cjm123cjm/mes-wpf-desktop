@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "MES.DeskApp.Upgrade": {
+      "commandName": "Project",
+      "commandLineArgs": "WPF全家桶.pdf|aaa|21156130|123\r\n微服务架构课程.pdf|aaa|9435287|456"
+    }
+  }
+}
