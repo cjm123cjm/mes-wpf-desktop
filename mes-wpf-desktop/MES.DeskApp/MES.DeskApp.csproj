@@ -8,16 +8,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="db\mes.db" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Content Include="db\mes.db">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.161" />
     <PackageReference Include="Prism.DryIoc" Version="9.0.537" />
   </ItemGroup>

@@ -13,13 +13,13 @@ namespace MES.DeskApp.Upgrade.DataAccess
             {
                 conn.Open();
 
-                string sql = $"update upgrade_info set FileMD5={fileMD5} where FileName={fileName}";
+                string sql = $"update upgrade_info set FileMD5='{fileMD5}' where FileName='{fileName}'";
                 command = conn.CreateCommand();
                 command.CommandText = sql;
                 int count = command.ExecuteNonQuery();
                 if (count == 0)
                 {
-                    command.CommandText = $"insert into upgrade_info values('{fileName}','{fileMD5}')";
+                    command.CommandText = $"insert into upgrade_info(FileName,FileMD5) values('{fileName}','{fileMD5}')";
                     count = command.ExecuteNonQuery();
                     if (count == 0)
                         return false;

@@ -114,7 +114,7 @@ namespace MES.DeskApp.Upgrade.ViewModels
                             file.HasCompleted = true;
 
                             //更新本地记录
-                            if (!localAccess.UpdateLocalFileInfo(file.FileName, file.FilePath))
+                            if (!localAccess.UpdateLocalFileInfo(file.FileName, file.FileMd5))
                             {
                                 file.HasError = true;
                                 file.ErrorMessage = "更新本地记录异常";

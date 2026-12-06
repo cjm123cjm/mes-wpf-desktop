@@ -31,7 +31,7 @@ namespace MES.DeskApp.Service
                 var fileEntity = new FileEntity
                 {
                     FileName = row["FileName"].ToString(),
-                    FileMD5 = row["FileName"].ToString(),
+                    FileMD5 = row["FileMD5"].ToString(),
                 };
 
                 filesList.Add(fileEntity);
