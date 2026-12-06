@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "MES.DeskApp.Upgrade": {
+      "commandName": "Project",
+      "commandLineArgs": "MES.DeskApp.dll|Modules|100|123"
+    }
+  }
+}

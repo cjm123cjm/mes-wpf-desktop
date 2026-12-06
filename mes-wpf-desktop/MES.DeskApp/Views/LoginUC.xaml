@@ -5,45 +5,37 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:MES.DeskApp.Views"
              xmlns:prism="http://prismlibrary.com/"
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
              prism:ViewModelLocator.AutoWireViewModel="True"
-             xmlns:password="clr-namespace:MES.DeskApp.Utils;assembly=MES.DeskApp.Utils"
+             xmlns:utils="clr-namespace:MES.DeskApp.Utils;assembly=MES.DeskApp.Utils"
+             xmlns:control="clr-namespace:MES.DeskApp.Controls;assembly=MES.DeskApp.Controls"
              mc:Ignorable="d"
              Width="700"
              Height="400">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <i:InvokeCommandAction Command="{Binding LoadedCommand}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </UserControl.Resources>
     <Grid>
-        <Grid.Resources>
-            <PathGeometry x:Key="path">
-                <PathGeometry.Figures>
-                    <PathFigure IsClosed="True"
-                                StartPoint="350,120">
-                        <ArcSegment Point="350,280"
-                                    Size="20,20"
-                                    SweepDirection="Clockwise"
-                                    IsLargeArc="True" />
-                        <ArcSegment Point="350,120"
-                                    Size="20,20"
-                                    SweepDirection="Clockwise"
-                                    IsLargeArc="True" />
-                    </PathFigure>
-                </PathGeometry.Figures>
-            </PathGeometry>
-        </Grid.Resources>
-        
-        <Grid.Background>
-            <ImageBrush ImageSource="/MES.DeskApp.Resources;component/Images/login-bg.png" />
-        </Grid.Background>
-        <Grid.Effect>
-            <BlurEffect Radius="0" />
-        </Grid.Effect>
-
         <Grid>
+            
+            <Grid.Background>
+                <ImageBrush ImageSource="/MES.DeskApp.Resources;component/Images/login-bg.png" />
+            </Grid.Background>
+            <Grid.Effect>
+                <BlurEffect Radius="{Binding Blur}" />
+            </Grid.Effect>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition />
                 <ColumnDefinition />
             </Grid.ColumnDefinitions>
 
             <Grid.RowDefinitions>
-                <RowDefinition Height="80" />
+                <RowDefinition Height="100" />
                 <RowDefinition />
             </Grid.RowDefinitions>
 
@@ -54,7 +46,8 @@
                        Grid.Column="1"
                        VerticalAlignment="Bottom"
                        HorizontalAlignment="Center"
-                       Foreground="#3a7df8" />
+                       Foreground="#3a7df8"
+                       WindowChrome.IsHitTestVisibleInChrome="True" />
 
             <Button Content="✕"
                     Cursor="Hand"
@@ -64,7 +57,10 @@
                     VerticalAlignment="Top"
                     HorizontalAlignment="Right"
                     BorderThickness="0"
-                    Background="#fafbff" />
+                    Style="{StaticResource CloseButtonStyle}"
+                    Click="Close_Click" />
+
+
             <StackPanel Grid.Row="1"
                         Grid.Column="1">
                 <TextBlock Text="用户名"
@@ -85,7 +81,7 @@
                              Style="{StaticResource DefaultPasswordBox}"
                              Height="30"
                              VerticalAlignment="Center"
-                             password:PasswordUtil.Password="{Binding PassWord,Mode=TwoWay}" />
+                             utils:PasswordUtil.Password="{Binding PassWord,Mode=TwoWay}" />
 
                 <Button Style="{StaticResource DefaultButtonStyle}"
                         Margin="10 20 10 10"
@@ -93,7 +89,7 @@
                         Content="登录"
                         Foreground="White" />
 
-                <TextBlock Text="错误提示"
+                <TextBlock Text="{Binding ErrorInfo}"
                            Margin="10 0 10 0"
                            TextWrapping="Wrap"
                            HorizontalAlignment="Center"
@@ -101,31 +97,12 @@
             </StackPanel>
         </Grid>
 
-        <Path StrokeThickness="1"
-              Stroke="Black"
-              Data="{StaticResource path}"/>
-
-        <Path Fill="Black">
-            <Path.Data>
-                <EllipseGeometry x:Name="ellipse"
-                                 Center="350,200"
-                                 RadiusX="8"
-                                 RadiusY="8" />
-            </Path.Data>
-            <Path.Triggers>
-                <EventTrigger RoutedEvent="Control.Loaded">
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <PointAnimationUsingPath Duration="0:0:0.5"
-                                                     RepeatBehavior="Forever"
-                                                     Storyboard.TargetName="ellipse"
-                                                     Storyboard.TargetProperty="Center"
-                                                     PathGeometry="{StaticResource path}">
-                            </PointAnimationUsingPath>
-                        </Storyboard>
-                    </BeginStoryboard>
-                </EventTrigger>
-            </Path.Triggers>
-        </Path>
+        <!--Loading动画 等待检查更新-->
+        <Border Background="Transparent"
+                Visibility="{Binding IsShowCheck,Converter={StaticResource BooleanToVisibilityConverter}}">
+            <control:LoadingUC VerticalAlignment="Center"
+                               Foreground="Orange"
+                               Text="正在检查更新..." />
+        </Border>
     </Grid>
 </UserControl>
