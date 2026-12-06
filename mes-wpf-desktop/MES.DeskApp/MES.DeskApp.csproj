@@ -8,11 +8,28 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="db\mes.db" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="db\mes.db">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.161" />
     <PackageReference Include="Prism.DryIoc" Version="9.0.537" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\MES.DeskApp.Controls\MES.DeskApp.Controls.csproj" />
+    <ProjectReference Include="..\MES.DeskApp.DataAccess\MES.DeskApp.DataAccess.csproj" />
+    <ProjectReference Include="..\MES.DeskApp.Entities\MES.DeskApp.Entities.csproj" />
+    <ProjectReference Include="..\MES.DeskApp.IDataAccess\MES.DeskApp.IDataAccess.csproj" />
+    <ProjectReference Include="..\MES.DeskApp.IService\MES.DeskApp.IService.csproj" />
     <ProjectReference Include="..\MES.DeskApp.Resources\MES.DeskApp.Resources.csproj" />
+    <ProjectReference Include="..\MES.DeskApp.Service\MES.DeskApp.Service.csproj" />
     <ProjectReference Include="..\MES.DeskApp.Utils\MES.DeskApp.Utils.csproj" />
   </ItemGroup>
 

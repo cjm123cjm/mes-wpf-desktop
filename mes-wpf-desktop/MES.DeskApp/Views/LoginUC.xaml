@@ -5,18 +5,29 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:MES.DeskApp.Views"
              xmlns:prism="http://prismlibrary.com/"
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
              prism:ViewModelLocator.AutoWireViewModel="True"
-             xmlns:password="clr-namespace:MES.DeskApp.Utils;assembly=MES.DeskApp.Utils"
+             xmlns:utils="clr-namespace:MES.DeskApp.Utils;assembly=MES.DeskApp.Utils"
+             xmlns:control="clr-namespace:MES.DeskApp.Controls;assembly=MES.DeskApp.Controls"
              mc:Ignorable="d"
              Width="700"
              Height="400">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <i:InvokeCommandAction Command="{Binding LoadedCommand}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+    </UserControl.Resources>
     <Grid>
         <Grid>
+            
             <Grid.Background>
                 <ImageBrush ImageSource="/MES.DeskApp.Resources;component/Images/login-bg.png" />
             </Grid.Background>
             <Grid.Effect>
-                <BlurEffect Radius="0" />
+                <BlurEffect Radius="{Binding Blur}" />
             </Grid.Effect>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition />
@@ -35,8 +46,8 @@
                        Grid.Column="1"
                        VerticalAlignment="Bottom"
                        HorizontalAlignment="Center"
-                       Foreground="#3a7df8" 
-                       WindowChrome.IsHitTestVisibleInChrome="True"/>
+                       Foreground="#3a7df8"
+                       WindowChrome.IsHitTestVisibleInChrome="True" />
 
             <Button Content="✕"
                     Cursor="Hand"
@@ -47,7 +58,7 @@
                     HorizontalAlignment="Right"
                     BorderThickness="0"
                     Style="{StaticResource CloseButtonStyle}"
-                    Click="Close_Click"/>
+                    Click="Close_Click" />
 
 
             <StackPanel Grid.Row="1"
@@ -70,7 +81,7 @@
                              Style="{StaticResource DefaultPasswordBox}"
                              Height="30"
                              VerticalAlignment="Center"
-                             password:PasswordUtil.Password="{Binding PassWord,Mode=TwoWay}" />
+                             utils:PasswordUtil.Password="{Binding PassWord,Mode=TwoWay}" />
 
                 <Button Style="{StaticResource DefaultButtonStyle}"
                         Margin="10 20 10 10"
@@ -78,12 +89,20 @@
                         Content="登录"
                         Foreground="White" />
 
-                <TextBlock Text="错误提示"
+                <TextBlock Text="{Binding ErrorInfo}"
                            Margin="10 0 10 0"
                            TextWrapping="Wrap"
                            HorizontalAlignment="Center"
                            Style="{StaticResource ErrorTextBox}" />
             </StackPanel>
         </Grid>
+
+        <!--Loading动画 等待检查更新-->
+        <Border Background="Transparent"
+                Visibility="{Binding IsShowCheck,Converter={StaticResource BooleanToVisibilityConverter}}">
+            <control:LoadingUC VerticalAlignment="Center"
+                               Foreground="Orange"
+                               Text="正在检查更新..." />
+        </Border>
     </Grid>
 </UserControl>

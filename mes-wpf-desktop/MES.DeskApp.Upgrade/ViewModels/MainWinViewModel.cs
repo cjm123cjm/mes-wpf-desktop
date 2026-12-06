@@ -5,11 +5,13 @@ using Prism.Mvvm;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Windows;
 
 namespace MES.DeskApp.Upgrade.ViewModels
 {
@@ -52,6 +54,7 @@ namespace MES.DeskApp.Upgrade.ViewModels
             set => SetProperty(ref completedFileCount, value);
         }
 
+        LocalAccess localAccess = new LocalAccess();
         AutoResetEvent autoResetEvent = new AutoResetEvent(false);
         public DelegateCommand StartUpdateCommand { get; set; }
         /// <summary>
@@ -109,6 +112,15 @@ namespace MES.DeskApp.Upgrade.ViewModels
                             file.State = "完成";
                             file.StateColor = "Green";
                             file.HasCompleted = true;
+
+                            //更新本地记录
+                            if (!localAccess.UpdateLocalFileInfo(file.FileName, file.FilePath))
+                            {
+                                file.HasError = true;
+                                file.ErrorMessage = "更新本地记录异常";
+                                file.State = "异常";
+                                file.StateColor = "Red";
+                            }
                         }
                         CompletedFileCount++;
                         file.Progress = 0;
@@ -129,6 +141,15 @@ namespace MES.DeskApp.Upgrade.ViewModels
                 {
                     return;
                 }
+
+                //关闭自动更新,启动主应用
+                Application.Current.Dispatcher.Invoke(() =>
+                {
+                    //启动主应用
+                    Process.Start("MES.DeskApp.exe");
+
+                    Environment.Exit(0);
+                });
             });
         }
     }

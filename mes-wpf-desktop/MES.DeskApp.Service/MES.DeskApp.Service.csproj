@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MES.DeskApp.Entities\MES.DeskApp.Entities.csproj" />
+    <ProjectReference Include="..\MES.DeskApp.IDataAccess\MES.DeskApp.IDataAccess.csproj" />
+    <ProjectReference Include="..\MES.DeskApp.IService\MES.DeskApp.IService.csproj" />
+    <ProjectReference Include="..\MES.DeskApp.Utils\MES.DeskApp.Utils.csproj" />
+  </ItemGroup>
+
+</Project>
