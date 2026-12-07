@@ -12,7 +12,13 @@ namespace MES.DeskApp.ViewModels
     {
         public MainWinViewModel(IDialogService dialogService)
         {
-            dialogService.ShowDialog("LoginUC");
+            dialogService.ShowDialog("LoginUC", callback =>
+            {
+                if (callback.Result != ButtonResult.Yes)
+                {
+                    return;
+                }
+            });
         }
         private string title = "主界面";
 

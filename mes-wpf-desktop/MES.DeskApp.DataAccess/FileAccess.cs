@@ -1,4 +1,5 @@
-﻿using MES.DeskApp.IDataAccess;
+﻿using MES.DeskApp.Entities;
+using MES.DeskApp.IDataAccess;
 using System;
 using System.Data;
 using System.Data.SQLite;
@@ -8,6 +9,10 @@ namespace MES.DeskApp.DataAccess
 {
     public class FileAccess : WebAccess, IFileAccess
     {
+        public FileAccess(GlobalValues globalValues) : base(globalValues)
+        {
+        }
+
         /// <summary>
         /// 获取本地更新文件
         /// </summary>

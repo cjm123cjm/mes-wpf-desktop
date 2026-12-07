@@ -1,4 +1,5 @@
-﻿using MES.DeskApp.IService;
+﻿using MES.DeskApp.Entities;
+using MES.DeskApp.IService;
 using Prism.Commands;
 using Prism.Dialogs;
 using Prism.Mvvm;
@@ -14,10 +15,19 @@ namespace MES.DeskApp.ViewModels
     public class LoginUCViewModel : BindableBase, IDialogAware
     {
         private readonly IFileService _fileService;
-        public LoginUCViewModel(IFileService fileService)
+        private readonly IUserService _userService;
+        private GlobalValues globalValues;
+
+        public LoginUCViewModel(
+            IFileService fileService,
+            IUserService userService,
+            GlobalValues globalValues)
         {
-            LoadedCommand = new DelegateCommand(Loaded);
             _fileService = fileService;
+            LoadedCommand = new DelegateCommand(Loaded);
+            LoginCommand = new DelegateCommand(Login);
+            _userService = userService;
+            this.globalValues = globalValues;
         }
 
         #region IDialogAware
@@ -77,6 +87,15 @@ namespace MES.DeskApp.ViewModels
             set => SetProperty(ref errorInfo, value);
         }
 
+        private string loadingText;
+        /// <summary>
+        /// load加载信息
+        /// </summary>
+        public string LoadingText
+        {
+            get => loadingText;
+            set => SetProperty(ref loadingText, value);
+        }
 
         private string title = "登录";
 
@@ -99,6 +118,52 @@ namespace MES.DeskApp.ViewModels
             get => passWord;
             set => SetProperty(ref passWord, value);
         }
+
+        public DelegateCommand LoginCommand { get; set; }
+        async void Login()
+        {
+            if (string.IsNullOrWhiteSpace(UserName))
+            {
+                ErrorInfo = "用户名不能为空";
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(passWord))
+            {
+                ErrorInfo = "密码不能为空";
+                return;
+            }
+
+            try
+            {
+                IsShowCheck = true;
+                LoadingText = "登陆中...";
+
+                var user = await _userService.Login(UserName, PassWord);
+                if (user.Status == 0)
+                {
+                    ErrorInfo = "用户已被锁定";
+                    return;
+                }
+                globalValues.UserId = user.UserId;
+                globalValues.UserName = user.UserName;
+                globalValues.Token = user.Token;
+
+                Application.Current.Dispatcher.Invoke(() =>
+                {
+                    DialogParameters param = new DialogParameters();
+                    param.Add("user", user);
+                    RequestClose.Invoke(param, ButtonResult.Yes);
+                });
+            }
+            catch (Exception ex)
+            {
+                ErrorInfo = ex.Message;
+            }
+            finally
+            {
+                IsShowCheck = false;
+            }
+        }
         #endregion
 
         #region 自动更新
@@ -107,6 +172,7 @@ namespace MES.DeskApp.ViewModels
         void Loaded()
         {
             IsShowCheck = true;
+            LoadingText = "正在检查更新...";
 
             Task.Run(async () =>
             {

@@ -86,8 +86,9 @@
                 <Button Style="{StaticResource DefaultButtonStyle}"
                         Margin="10 20 10 10"
                         Height="30"
-                        Content="登录"
-                        Foreground="White" />
+                        Content="登   录"
+                        Foreground="White" 
+                        Command="{Binding LoginCommand}"/>
 
                 <TextBlock Text="{Binding ErrorInfo}"
                            Margin="10 0 10 0"
@@ -102,7 +103,7 @@
                 Visibility="{Binding IsShowCheck,Converter={StaticResource BooleanToVisibilityConverter}}">
             <control:LoadingUC VerticalAlignment="Center"
                                Foreground="Orange"
-                               Text="正在检查更新..." />
+                               Text="{Binding LoadingText}" />
         </Border>
     </Grid>
 </UserControl>

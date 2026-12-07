@@ -8,7 +8,7 @@ namespace MES.DeskApp.Service
     {
         public T GetResult<T>(string json)
         {
-            var result=JsonUtil.Deserializer<ResponseDto<T>>(json);
+            var result = JsonUtil.Deserializer<ResponseDto<T>>(json);
 
             if (result == null)
             {

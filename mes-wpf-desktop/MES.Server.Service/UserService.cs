@@ -30,7 +30,7 @@ namespace MES.Server.Service
         public async Task<UserInfo?> CheckLogin(string username, string password)
         {
             var user = await _sqlSugarClient.Queryable<UserInfo>()
-                                            .Where(t => t.UserName == username && t.Password == password)
+                                            .Where(t => t.UserName == username && t.Password.ToLower() == password.ToLower())
                                             .FirstAsync();
             return user;
         }

@@ -21,7 +21,7 @@ namespace MES.Server.Controllers
             _jwtTokenGenerator = jwtTokenGenerator;
         }
 
-        [HttpPost]
+        [HttpPost("login")]
         public async Task<ResponseDto<UserInfo>> CheckLogin([FromForm] string username, [FromForm] string password)
         {
             ResponseDto<UserInfo> responseDto = new ResponseDto<UserInfo>();

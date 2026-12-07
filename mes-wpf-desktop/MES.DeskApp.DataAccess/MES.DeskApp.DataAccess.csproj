@@ -11,7 +11,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\MES.DeskApp.Entities\MES.DeskApp.Entities.csproj" />
     <ProjectReference Include="..\MES.DeskApp.IDataAccess\MES.DeskApp.IDataAccess.csproj" />
+    <ProjectReference Include="..\MES.DeskApp.Utils\MES.DeskApp.Utils.csproj" />
   </ItemGroup>
 
 </Project>
